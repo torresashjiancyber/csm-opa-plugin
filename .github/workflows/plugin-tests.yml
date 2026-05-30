@@ -30,6 +30,10 @@ jobs:
         run: |
           make build
           echo "$PWD" >> $GITHUB_PATH
+      - name: Run govulncheck
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
       - name: Sign with opa plugin
         run: |
           echo "Sign with RSA certificate"
